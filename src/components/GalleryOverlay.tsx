@@ -120,7 +120,7 @@ export function GalleryOverlay({
         <div className="kicker">
           <span className="mask-line">
             <span className="mask-inner" style={delay(2)}>
-              SIZ SAYR QILYAPSIZ · 200 TA SHAXS
+              SIZ SAYR QILYAPSIZ · 400 TA SHAXS
             </span>
           </span>
         </div>
@@ -142,7 +142,7 @@ export function GalleryOverlay({
           >
             <span className="mask-line">
               <span className="mask-inner" style={delay(4)}>
-                BARCHA 200 SHAXS →
+                BARCHA 400 SHAXS →
               </span>
             </span>
           </button>

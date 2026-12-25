@@ -51,7 +51,7 @@ export function HeaderNav({
           aria-current={viewMode === 'list' ? 'page' : undefined}
           onClick={onGoList}
         >
-          Roʻyxat (200)
+          Roʻyxat (400)
         </button>
         <button
           type="button"

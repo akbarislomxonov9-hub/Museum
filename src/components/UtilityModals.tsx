@@ -18,7 +18,7 @@ interface UtilityModalsProps {
 const INFO_COPY: Record<'Info' | 'Help', { title: string; body: string }> = {
   Info: {
     title: 'MASHHURLAR ZALI HAQIDA',
-    body: 'Bu 3D galereyada jahon tarixida va zamonamizda chuqur iz qoldirgan 200 ta mashhur shaxs jamlangan: Markaziy Osiyo allomalari, olimlar, texnologiya yetakchilari, davlat arboblari, faylasuflar, adiblar, rassomlar, bastakorlar, kino ustalari va sport afsonalari. Har bir portret ustiga bosib, ularning qanday mashhur boʻlgani, yutuqlari va qiziqarli faktlarini oʻqishingiz mumkin.',
+    body: 'Bu 3D galereyada jahon tarixida va zamonamizda chuqur iz qoldirgan 400 ta mashhur shaxs jamlangan: Markaziy Osiyo allomalari, olimlar, texnologiya yetakchilari, davlat arboblari, faylasuflar, adiblar, rassomlar, bastakorlar, kino ustalari va sport afsonalari. Har bir portret ustiga bosib, ularning qanday mashhur boʻlgani, yutuqlari va qiziqarli faktlarini oʻqishingiz mumkin.',
   },
   Help: {
     title: 'FOYDALANISH QOʻLLANMASI',
@@ -72,7 +72,7 @@ export function UtilityModals({
             }}
           >
             {modal.type === 'search'
-              ? '200 SHAXS ORASIDAN QIDIRUV'
+              ? '400 SHAXS ORASIDAN QIDIRUV'
               : modal.type === 'saved'
                 ? 'SAQLANGAN SHAXSLAR'
                 : INFO_COPY[modal.topic].title}

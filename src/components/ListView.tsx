@@ -34,13 +34,13 @@ export function ListView({ open, onSelectPerson }: ListViewProps) {
       id="list"
       className={open ? 'open' : undefined}
       aria-hidden={!open}
-      aria-label="Mashhurlar roʻyxati — 200 ta shaxs"
+      aria-label="Mashhurlar roʻyxati — 400 ta shaxs"
     >
       <div className="list-header">
         <div>
           <h2 className="list-heading">MASHHURLAR ZALI — {filtered.length} TA SHAXS</h2>
           <p className="list-submeta">
-            Tarixiy va hozir hayot 200 ta mashhur inson · Rasm va toʻliq maʼlumot
+            Tarixiy va hozir hayot 400 ta mashhur inson · Rasm va toʻliq maʼlumot
           </p>
         </div>
 

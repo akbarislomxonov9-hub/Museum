@@ -8,15 +8,15 @@ import {
   getPortraitUrl,
 } from '../services/portraitService';
 
-// ── Ring geometry scaled to comfortably hang 200 unique portraits ─────
-const R = 52;
-const RIN = 46.2; // 5.8 m corridor width preserved
+// ── Ring geometry scaled to comfortably hang 400 unique portraits ─────
+const R = 102;
+const RIN = 96.2; // 5.8 m corridor width preserved
 const H = 6.2;
 const PW = 1.36;
 const PH = (1.36 * 763) / 567; // ~1.83 m portrait aspect
 const PY = 1.95;
-const OUTER_COUNT = 120; // IDs 0..119
-const INNER_COUNT = 80; // IDs 120..199
+const OUTER_COUNT = 240; // IDs 0..239
+const INNER_COUNT = 160; // IDs 240..399
 const STEP = (Math.PI * 2) / OUTER_COUNT;
 const SPEED_SCALE = 18 / R; // Keep identical physical walking speed in metres
 
@@ -258,20 +258,20 @@ function drawLabelCanvas(canvas: HTMLCanvasElement, person: PersonItem): void {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.textBaseline = 'alphabetic';
 
-  const maxW = canvas.width - 42;
+  const maxW = canvas.width - 37;
 
   ctx.fillStyle = '#F2ECE2';
-  ctx.font = '500 44px "Newsreader", Georgia, serif';
-  ctx.fillText(fitText(ctx, person.name, maxW), 22, 68);
+  ctx.font = '500 39px "Newsreader", Georgia, serif';
+  ctx.fillText(fitText(ctx, person.name, maxW), 19, 60);
 
   ctx.fillStyle = '#F2ECE2';
-  ctx.font = 'italic 400 34px "Newsreader", Georgia, serif';
-  ctx.fillText(fitText(ctx, person.knownFor, maxW), 22, 120);
+  ctx.font = 'italic 400 30px "Newsreader", Georgia, serif';
+  ctx.fillText(fitText(ctx, person.knownFor, maxW), 19, 105);
 
   ctx.fillStyle = 'rgba(242, 236, 226, 0.72)';
-  ctx.font = '400 22px "DM Mono", ui-monospace, monospace';
+  ctx.font = '400 19px "DM Mono", ui-monospace, monospace';
   const num = String(person.id + 1).padStart(3, '0');
-  ctx.fillText(fitText(ctx, `#${num} · ${person.years}`, maxW), 22, 170);
+  ctx.fillText(fitText(ctx, `#${num} · ${person.years}`, maxW), 19, 149);
 }
 
 function createCurvedGlowGeometry(
@@ -348,7 +348,7 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(function Ga
     scene.add(new THREE.AmbientLight(0xfff6e6, 0.55));
 
     // Room cylinder walls, floor, ceiling
-    const outerWallGeo = new THREE.CylinderGeometry(R, R, H, 180, 1, true);
+    const outerWallGeo = new THREE.CylinderGeometry(R, R, H, 240, 1, true);
     const outerWallTex = createWallGradientTexture([
       [0, '#1C1A21'],
       [0.2, '#2A2730'],
@@ -361,7 +361,7 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(function Ga
     outerWall.position.y = H / 2;
     scene.add(outerWall);
 
-    const innerWallGeo = new THREE.CylinderGeometry(RIN, RIN, H, 160, 1, true);
+    const innerWallGeo = new THREE.CylinderGeometry(RIN, RIN, H, 220, 1, true);
     const innerWallTex = createWallGradientTexture([
       [0, '#1E1C23'],
       [0.3, '#2E2B35'],
@@ -373,21 +373,21 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(function Ga
     innerWall.position.y = H / 2;
     scene.add(innerWall);
 
-    const floorGeo = new THREE.CircleGeometry(R, 180);
+    const floorGeo = new THREE.CircleGeometry(R, 240);
     const floorTex = createFloorGradientTexture();
     const floorMat = new THREE.MeshBasicMaterial({ map: floorTex });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
     scene.add(floor);
 
-    const ceilingGeo = new THREE.CircleGeometry(R, 180);
+    const ceilingGeo = new THREE.CircleGeometry(R, 240);
     const ceilingMat = new THREE.MeshBasicMaterial({ color: '#211E26', side: THREE.BackSide });
     const ceiling = new THREE.Mesh(ceilingGeo, ceilingMat);
     ceiling.rotation.x = -Math.PI / 2;
     ceiling.position.y = H;
     scene.add(ceiling);
 
-    // Shared geometries & materials for all 200 portrait groups
+    // Shared geometries & materials for all 400 portrait groups
     const glowTex = createPictureGlowTexture();
     const glowMat = new THREE.MeshBasicMaterial({
       map: glowTex,
@@ -443,8 +443,8 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(function Ga
       group.add(frameMesh);
 
       const portraitCanvas = document.createElement('canvas');
-      portraitCanvas.width = 288;
-      portraitCanvas.height = 384;
+      portraitCanvas.width = 240;
+      portraitCanvas.height = 320;
       drawFallbackPortraitCanvas(portraitCanvas, person);
       const portraitTex = new THREE.CanvasTexture(portraitCanvas);
       portraitTex.colorSpace = THREE.SRGBColorSpace;
@@ -458,8 +458,8 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(function Ga
       group.add(printMesh);
 
       const labelCanvas = document.createElement('canvas');
-      labelCanvas.width = 512;
-      labelCanvas.height = 208;
+      labelCanvas.width = 448;
+      labelCanvas.height = 182;
       drawLabelCanvas(labelCanvas, person);
       const labelTex = new THREE.CanvasTexture(labelCanvas);
       labelTex.colorSpace = THREE.SRGBColorSpace;
@@ -501,13 +501,13 @@ export const Gallery3D = forwardRef<Gallery3DHandle, Gallery3DProps>(function Ga
       return entry;
     }
 
-    // Place 120 unique portraits on the outer wall (IDs 0..119)
+    // Place 240 unique portraits on the outer wall (IDs 0..239)
     for (let s = 0; s < OUTER_COUNT; s++) {
       const person = PEOPLE[s];
       if (!person) break;
       createEntry('outer', s * ((Math.PI * 2) / OUTER_COUNT), person);
     }
-    // Place 80 unique portraits on the inner wall (IDs 120..199)
+    // Place 160 unique portraits on the inner wall (IDs 240..399)
     for (let k = 0; k < INNER_COUNT; k++) {
       const person = PEOPLE[OUTER_COUNT + k];
       if (!person) break;
